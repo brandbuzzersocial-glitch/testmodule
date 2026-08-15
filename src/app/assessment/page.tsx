@@ -122,10 +122,13 @@ export default function AssessmentPage() {
   const { state, nextStep, prevStep, setStep } = useAssessment();
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
+    if (window.innerWidth >= 768) {
+      setSidebarOpen(true);
+    }
     // If no candidate info, redirect back
     if (!state.candidateInfo.fullName) {
       router.push("/candidate-info");
@@ -172,6 +175,14 @@ export default function AssessmentPage() {
       {/* Main Layout */}
       <div className="flex flex-1 overflow-hidden">
         
+        {/* Left Sidebar Overlay for Mobile */}
+        {sidebarOpen && (
+          <div 
+            className="md:hidden absolute inset-0 bg-black/50 z-30" 
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+
         {/* Left Sidebar */}
         <AnimatePresence>
           {sidebarOpen && (
@@ -179,7 +190,7 @@ export default function AssessmentPage() {
               initial={{ width: 0, opacity: 0 }}
               animate={{ width: 300, opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}
-              className="border-r-2 border-black bg-white flex flex-col shrink-0 overflow-hidden"
+              className="absolute md:relative z-40 h-full border-r-2 border-black bg-white flex flex-col shrink-0 overflow-hidden"
             >
               <div className="p-4 border-b-2 border-black bg-black text-white">
                 <div className="font-bold uppercase tracking-widest text-xs opacity-70 mb-1">Candidate Profile</div>
@@ -249,22 +260,22 @@ export default function AssessmentPage() {
 
           {/* Bottom Pagination */}
           {currentStep < sections.length - 1 && (
-            <div className="border-t-2 border-black bg-white p-4 flex items-center justify-between shrink-0">
+            <div className="border-t-2 border-black bg-white p-3 md:p-4 flex items-center justify-between shrink-0 gap-2">
               <button 
                 onClick={prevStep} 
                 disabled={currentStep === 0}
-                className="group flex items-center gap-2 px-6 py-3 border-2 border-black font-bold uppercase disabled:opacity-30 hover:bg-black hover:text-white transition-colors rounded-lg"
+                className="group flex items-center justify-center gap-1 md:gap-2 px-3 md:px-6 py-2 md:py-3 border-2 border-black font-bold uppercase disabled:opacity-30 hover:bg-black hover:text-white transition-colors rounded-lg text-xs md:text-base flex-1 md:flex-none"
               >
-                <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-                <span className="hidden sm:inline">Previous</span>
+                <ChevronLeft className="w-4 h-4 md:w-5 md:h-5 group-hover:-translate-x-1 transition-transform" />
+                <span>Previous</span>
               </button>
 
               <button 
                 onClick={nextStep}
-                className="group flex items-center gap-2 px-8 py-3 bg-brand-orange text-white border-2 border-black font-bold uppercase shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all rounded-lg"
+                className="group flex items-center justify-center gap-1 md:gap-2 px-4 md:px-8 py-2 md:py-3 bg-brand-orange text-white border-2 border-black font-bold uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all rounded-lg text-xs md:text-base flex-1 md:flex-none"
               >
-                <span>{currentStep === sections.length - 2 ? "Finish & Submit" : "Next Module"}</span>
-                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                <span>{currentStep === sections.length - 2 ? "Submit" : "Next"}</span>
+                <ChevronRight className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 transition-transform" />
               </button>
             </div>
           )}
