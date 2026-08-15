@@ -4,6 +4,20 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Lock, Loader2 } from "lucide-react";
 
+const calculateScore = (answers: any) => {
+  let score = 0;
+  let total = 7;
+  if (!answers) return { score: 0, total };
+  if (answers["Sales & Lead Gen_mcq"] === "LinkedIn") score++;
+  if (answers["Client Management_mcq"] === "Listen actively and validate their frustration") score++;
+  if (answers["Content Creation_mcq"] === "3-7 seconds") score++;
+  if (answers["Performance Marketing"]?.includes("Lead Generation (Instant Forms)")) score++;
+  if (answers["SEO & Copywriting_mcq"] === "Bounce Rate") score++;
+  if (answers["Brand Identity_mcq"] === "To improve legibility and focus") score++;
+  if (answers["Final Challenge_mcq"] === "A clear offer and audience alignment") score++;
+  return { score, total };
+};
+
 export default function AdminDashboard() {
   const [submissions, setSubmissions] = useState<any[]>([]);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -106,7 +120,9 @@ export default function AdminDashboard() {
           </div>
         ) : (
           <div className="space-y-6">
-            {submissions.map((sub: any) => (
+            {submissions.map((sub: any) => {
+              const { score, total } = calculateScore(sub.answers);
+              return (
               <div key={sub.id} className="bg-white p-8 rounded-xl border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
                 <div className="flex flex-col md:flex-row justify-between items-start mb-8 gap-4">
                   <div>
@@ -118,15 +134,20 @@ export default function AdminDashboard() {
                   </div>
                   <div className="text-right flex flex-col items-end">
                     <div className="text-xs font-black uppercase tracking-widest text-black/50 mb-2 border-b-2 border-black/10 pb-1">{new Date(sub.date).toLocaleString()}</div>
-                    {sub.status === 'Completed' ? (
-                      <div className="inline-block px-4 py-2 bg-white text-black font-black uppercase tracking-widest rounded-lg border-2 border-black shadow-[4px_4px_0px_0px_#10B981]">
-                        {sub.status}
+                    <div className="flex gap-2">
+                      <div className="px-4 py-2 bg-brand-orange text-white font-black uppercase tracking-widest rounded-lg border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                        SCORE: {score}/{total}
                       </div>
-                    ) : (
-                      <div className="inline-block px-4 py-2 bg-brand-orange text-white font-black uppercase tracking-widest rounded-lg border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                        {sub.status} (Step {sub.currentStep}/14)
-                      </div>
-                    )}
+                      {sub.status === 'Completed' ? (
+                        <div className="inline-block px-4 py-2 bg-white text-black font-black uppercase tracking-widest rounded-lg border-2 border-black shadow-[4px_4px_0px_0px_#10B981]">
+                          {sub.status}
+                        </div>
+                      ) : (
+                        <div className="inline-block px-4 py-2 bg-white text-black font-black uppercase tracking-widest rounded-lg border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                          {sub.status} (Step {sub.currentStep}/14)
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -160,7 +181,7 @@ export default function AdminDashboard() {
                   </div>
                 </div>
               </div>
-            ))}
+            )})}
           </div>
         )}
       </div>
