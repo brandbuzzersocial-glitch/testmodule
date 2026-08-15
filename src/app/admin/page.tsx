@@ -8,10 +8,26 @@ export default function AdminDashboard() {
   const [submissions, setSubmissions] = useState<any[]>([]);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const data = JSON.parse(localStorage.getItem('bb_submissions') || '[]');
-      setSubmissions(data);
-    }
+    const fetchCandidates = async () => {
+      try {
+        const res = await fetch('/api/admin/candidates');
+        const data = await res.json();
+        if (data.candidates) {
+          const formatted = data.candidates.map((c: any) => ({
+            id: c.id,
+            candidateInfo: { fullName: c.full_name, email: c.email, phone: c.phone },
+            answers: c.answers,
+            date: c.updated_at,
+            status: c.status,
+            currentStep: c.current_step
+          }));
+          setSubmissions(formatted);
+        }
+      } catch (err) {
+        console.error('Failed to fetch candidates:', err);
+      }
+    };
+    fetchCandidates();
   }, []);
 
   return (
@@ -41,9 +57,15 @@ export default function AdminDashboard() {
                   </div>
                   <div className="text-right">
                     <div className="text-sm text-gray-400 mb-1">{new Date(sub.date).toLocaleString()}</div>
-                    <div className="inline-block px-4 py-1 bg-brand-orange/10 text-brand-orange font-bold rounded-full border border-brand-orange/20">
-                      Score: {sub.score}/100
-                    </div>
+                    {sub.status === 'Completed' ? (
+                      <div className="inline-block px-4 py-1 bg-green-100 text-green-700 font-bold rounded-full border border-green-200">
+                        {sub.status}
+                      </div>
+                    ) : (
+                      <div className="inline-block px-4 py-1 bg-brand-orange/10 text-brand-orange font-bold rounded-full border border-brand-orange/20">
+                        {sub.status} (Step {sub.currentStep}/14)
+                      </div>
+                    )}
                   </div>
                 </div>
 

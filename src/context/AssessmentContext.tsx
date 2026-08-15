@@ -46,10 +46,30 @@ export function AssessmentProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // Save to local storage whenever state changes, after initialization
+  // Save to local storage and DB whenever state changes, after initialization
   useEffect(() => {
     if (isInitialized && typeof window !== "undefined") {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      
+      // Auto-save to the database if the user has verified their identity
+      if (state.candidateInfo?.email) {
+        const timeoutId = setTimeout(() => {
+          fetch('/api/candidate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email: state.candidateInfo.email,
+              fullName: state.candidateInfo.fullName,
+              phone: state.candidateInfo.phone,
+              currentStep: state.currentStep,
+              answers: state.answers,
+              status: state.answers['Final Challenge'] ? 'Completed' : 'In Progress' // Dynamic completion check
+            })
+          }).catch(console.error);
+        }, 1500); // 1.5s debounce to prevent spamming the database
+        
+        return () => clearTimeout(timeoutId);
+      }
     }
   }, [state, isInitialized]);
 

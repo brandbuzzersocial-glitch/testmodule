@@ -42,10 +42,10 @@ function SortableItem({ id }: { id: string }) {
       style={style}
       {...attributes}
       {...listeners}
-      className={`flex items-center gap-3 p-4 bg-white dark:bg-brand-blue-800 border ${isDragging ? 'border-brand-orange shadow-lg' : 'border-gray-200 dark:border-brand-blue-700'} rounded-lg cursor-grab active:cursor-grabbing mb-2`}
+      className={`flex items-center gap-3 p-4 bg-white border-2 border-black ${isDragging ? 'shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] translate-x-[-2px] translate-y-[-2px] border-brand-orange' : 'shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]'} rounded-xl cursor-grab active:cursor-grabbing mb-3 transition-all text-black`}
     >
-      <GripVertical className="text-gray-400" />
-      <span className="font-medium">{id}</span>
+      <GripVertical className="text-black" />
+      <span className="font-bold uppercase tracking-wider text-sm">{id}</span>
     </div>
   );
 }
@@ -88,29 +88,29 @@ export default function Section2() {
       
       {/* Scenario 1 */}
       <div>
-        <div className="bg-brand-blue/5 p-6 rounded-xl border border-brand-blue/10 mb-6">
-          <h3 className="font-bold text-sm text-brand-orange mb-2">SITUATION</h3>
-          <p className="text-gray-800 dark:text-gray-200">
+        <div className="bg-white p-6 rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-6">
+          <h3 className="font-black text-sm uppercase tracking-widest text-brand-orange mb-2">SITUATION</h3>
+          <p className="font-medium text-lg text-black">
             A Jaipur café has: 10,000 followers, average 300 likes per post, very low weekday footfall, no Meta Ads, no proper offer, no landing page.
           </p>
         </div>
-        <h2 className="text-xl font-bold mb-4">What would your first 5 actions be? (Rank them in order)</h2>
+        <h2 className="text-xl md:text-2xl font-black uppercase tracking-tight text-black mb-4">What would your first 5 actions be? (Rank them in order)</h2>
         <textarea 
           rows={4}
           placeholder="1. Action one...&#10;2. Action two..."
-          className="w-full p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-brand-blue-900/40 focus:ring-2 focus:ring-brand-orange outline-none"
+          className="w-full p-4 rounded-xl border-2 border-black bg-white focus:ring-4 focus:ring-brand-orange outline-none transition-all text-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-lg font-medium resize-none"
           onChange={(e) => setAnswer("sec2_q1", e.target.value)}
           defaultValue={state.answers["sec2_q1"] || ""}
         ></textarea>
       </div>
 
-      <hr className="border-gray-200 dark:border-brand-blue-800" />
+      <hr className="border-t-2 border-black/20" />
 
       {/* Funnel Exercise */}
       <div>
-        <div className="bg-brand-orange/5 p-6 rounded-xl border border-brand-orange/20 mb-6">
-          <h3 className="font-bold text-sm text-brand-orange mb-2">YOUR TASK</h3>
-          <p className="text-gray-800 dark:text-gray-200">
+        <div className="bg-white p-6 rounded-xl border-2 border-brand-orange shadow-[4px_4px_0px_0px_#FF6B00] mb-6">
+          <h3 className="font-black text-sm uppercase tracking-widest text-brand-orange mb-2">YOUR TASK</h3>
+          <p className="font-medium text-lg text-black">
             Arrange these stages into the most logical sales and marketing funnel. Drag and drop to reorder.
           </p>
         </div>
@@ -133,20 +133,22 @@ export default function Section2() {
         </div>
       </div>
 
-      <hr className="border-gray-200 dark:border-brand-blue-800" />
+      <hr className="border-t-2 border-black/20" />
 
       {/* Analytics */}
       <div>
-        <h2 className="text-xl font-bold mb-4">Analytics Thinking</h2>
-        <p className="mb-4">A Meta campaign shows: ₹20,000 spent, 200 leads, ₹100 CPL, 20 qualified leads, 4 sales.</p>
-        <div className="space-y-4">
+        <h2 className="text-xl md:text-2xl font-black uppercase tracking-tight text-black mb-4">Analytics Thinking</h2>
+        <p className="mb-6 font-medium text-lg text-black bg-brand-orange/10 p-4 border-2 border-black rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+          A Meta campaign shows: ₹20,000 spent, 200 leads, ₹100 CPL, 20 qualified leads, 4 sales.
+        </p>
+        <div className="space-y-6">
           <div>
-            <label className="block text-sm font-medium mb-1">1. Is ₹100 CPL automatically good?</label>
-            <input type="text" className="w-full p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-brand-blue-900/40" onChange={(e) => setAnswer("sec2_q2_1", e.target.value)} defaultValue={state.answers["sec2_q2_1"] || ""} />
+            <label className="block text-sm font-black uppercase tracking-wider mb-2 text-black">1. Is ₹100 CPL automatically good?</label>
+            <input type="text" className="w-full p-4 rounded-xl border-2 border-black bg-white focus:ring-4 focus:ring-brand-orange outline-none transition-all text-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] font-medium" onChange={(e) => setAnswer("sec2_q2_1", e.target.value)} defaultValue={state.answers["sec2_q2_1"] || ""} />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">2. What other metrics would you investigate?</label>
-            <input type="text" className="w-full p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-brand-blue-900/40" onChange={(e) => setAnswer("sec2_q2_2", e.target.value)} defaultValue={state.answers["sec2_q2_2"] || ""} />
+            <label className="block text-sm font-black uppercase tracking-wider mb-2 text-black">2. What other metrics would you investigate?</label>
+            <input type="text" className="w-full p-4 rounded-xl border-2 border-black bg-white focus:ring-4 focus:ring-brand-orange outline-none transition-all text-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] font-medium" onChange={(e) => setAnswer("sec2_q2_2", e.target.value)} defaultValue={state.answers["sec2_q2_2"] || ""} />
           </div>
         </div>
       </div>

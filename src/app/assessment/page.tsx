@@ -11,7 +11,7 @@ import Section2 from "./sections/Section2";
 import Section4 from "./sections/Section4";
 import Section7 from "./sections/Section7";
 
-const GenericSection = ({ title, scenario, question, type = "textarea", options = [] }: any) => {
+const GenericSection = ({ title, scenario, question, type = "textarea", options = [], mcqQuestion, mcqOptions = [] }: any) => {
   const { state, setAnswer } = useAssessment();
   const answer = state.answers[title] || "";
 
@@ -60,6 +60,31 @@ const GenericSection = ({ title, scenario, question, type = "textarea", options 
             })}
           </div>
         )}
+
+        {/* Secondary MCQ Block */}
+        {mcqQuestion && (
+          <div className="mt-12 pt-8 border-t-2 border-black/20">
+            <h2 className="text-xl md:text-2xl font-black uppercase tracking-tight text-black mb-4">{mcqQuestion}</h2>
+            <div className="space-y-3">
+              {mcqOptions.map((opt: string) => {
+                const mcqAnswerKey = `${title}_mcq`;
+                const isSelected = state.answers[mcqAnswerKey] === opt;
+                return (
+                  <label key={opt} className={`flex items-center gap-4 p-4 border-2 rounded-xl cursor-pointer transition-all ${isSelected ? 'border-brand-orange shadow-[4px_4px_0px_0px_#FF6B00]' : 'border-black hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]'}`}>
+                    <input 
+                      type="radio" 
+                      name={mcqAnswerKey}
+                      checked={isSelected}
+                      onChange={() => setAnswer(mcqAnswerKey, opt)}
+                      className="w-6 h-6 accent-brand-orange border-2 border-black" 
+                    />
+                    <span className="font-medium text-lg text-black">{opt}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -69,28 +94,18 @@ const sections = [
   { id: "intro", title: "Understand Brand Buzzer", component: BrandBuzzerIntro },
   { id: "sec1", title: "Business Fundamentals", component: () => <GenericSection title="Business Fundamentals" type="multiselect" scenario="A restaurant approaches Brand Buzzer and says: 'We want more Instagram followers.'" question="What would you ask before accepting this as the actual marketing objective?" options={["What is your target audience?", "What business outcome do you actually want?", "What is your current monthly footfall?", "What is your average order value?", "How many followers do you want?"]} /> },
   { id: "sec2", title: "Digital Marketing", component: Section2 },
-  { id: "sec3", title: "Sales & Lead Gen", component: () => <GenericSection title="Sales & Lead Gen" type="textarea" scenario="You have been tasked with generating B2B leads for our website development service. You have a budget of $0." question="Outline a 3-step strategy to generate 5 qualified meetings this week." /> },
+  { id: "sec3", title: "Sales & Lead Gen", component: () => <GenericSection title="Sales & Lead Gen" type="textarea" scenario="You have been tasked with generating B2B leads for our website development service. You have a budget of $0." question="Outline a 3-step strategy to generate 5 qualified meetings this week." mcqQuestion="Which platform traditionally yields the highest B2B conversion rate?" mcqOptions={["TikTok", "LinkedIn", "Snapchat", "Pinterest"]} /> },
   { id: "sec4", title: "Project Management", component: Section4 },
-  { id: "sec5", title: "Client Management", component: () => <GenericSection title="Client Management" type="textarea" scenario="A client emails you at 10:00 PM on a Friday furious that their ad campaign is 'wasting money' and demands you pause it immediately." question="Draft your exact email reply." /> },
+  { id: "sec5", title: "Client Management", component: () => <GenericSection title="Client Management" type="textarea" scenario="A client emails you at 10:00 PM on a Friday furious that their ad campaign is 'wasting money' and demands you pause it immediately." question="Draft your exact email reply." mcqQuestion="When a client is angry over the phone, what is the best first step?" mcqOptions={["Explain logically why they are wrong", "Listen actively and validate their frustration", "Offer a refund immediately", "Transfer them to another team"]} /> },
+  { id: "sec_content", title: "Content Creation", component: () => <GenericSection title="Content Creation" type="textarea" scenario="We are filming an Instagram Reel for a luxury real estate broker in Dubai. The goal is to get wealthy expats to book a viewing." question="Write 3 viral 'hooks' (the first 3 seconds of the script) to grab their attention." mcqQuestion="What is currently the optimal length for an Instagram Reel to maximize average watch time percentage?" mcqOptions={["3-7 seconds", "15-30 seconds", "1-2 minutes", "3+ minutes"]} /> },
+  { id: "sec_ads", title: "Performance Marketing", component: () => <GenericSection title="Performance Marketing" type="multiselect" scenario="You are launching a Meta Ads campaign for a local gym. You have a $500 monthly budget." question="What should be your primary campaign objective in the Ads Manager?" options={["Brand Awareness", "Lead Generation (Instant Forms)", "Traffic to Website", "Page Likes", "Engagement"]} /> },
+  { id: "sec_seo", title: "SEO & Copywriting", component: () => <GenericSection title="SEO & Copywriting" type="textarea" scenario="A client needs a landing page headline for their new 'AI Video Editing' software." question="Write 3 different headlines: One focusing on speed, one on cost, and one on quality." mcqQuestion="Which metric is the most direct indicator of a successful landing page headline?" mcqOptions={["Bounce Rate", "Word Count", "Keyword Density", "Font Size"]} /> },
   { id: "sec6", title: "AI Application", component: () => <GenericSection title="AI Application" type="textarea" scenario="We need to generate 30 social media posts for a real estate client." question="Write the exact prompt you would feed into ChatGPT to get high-quality, non-generic results." /> },
   { id: "sec7", title: "AI Automation", component: Section7 },
   { id: "sec8", title: "Crisis Management", component: () => <GenericSection title="Crisis Management" type="multiselect" scenario="A negative PR review of a client goes viral on Twitter." question="What are your immediate first 3 actions?" options={["Delete the comments immediately", "Draft an official apology statement", "Pause all scheduled promotional posts", "Ignore it until it blows over", "Identify the root cause of the complaint"]} /> },
-  { id: "final", title: "Final Challenge", component: () => <GenericSection title="Final Challenge" type="textarea" scenario="You are the lead on a new account. The client wants to launch a new product in 7 days, but the assets aren't ready." question="How do you handle the launch timeline and client expectations?" /> },
+  { id: "sec_branding", title: "Brand Identity", component: () => <GenericSection title="Brand Identity" type="textarea" scenario="A client says: 'Make the logo bigger and make it pop' on a minimalist social media post." question="How do you professionally push back while keeping the client happy?" mcqQuestion="What is the primary purpose of negative space (white space) in brand design?" mcqOptions={["To save printer ink", "To improve legibility and focus", "To make the file size smaller", "To trick the client into paying for nothing"]} /> },
+  { id: "final", title: "Final Challenge", component: () => <GenericSection title="Final Challenge" type="textarea" scenario="You are the lead on a new account. The client wants to launch a new product in 7 days, but the assets aren't ready." question="How do you handle the launch timeline and client expectations?" mcqQuestion="What is the most critical element of a successful product launch?" mcqOptions={["A massive ad budget", "Perfect 4K graphics", "A clear offer and audience alignment", "Posting 10 times a day"]} /> },
   { id: "submit", title: "Submission", component: () => {
-    const { state } = useAssessment();
-    if (typeof window !== 'undefined' && Object.keys(state.answers).length > 0) {
-      const submissions = JSON.parse(localStorage.getItem('bb_submissions') || '[]');
-      if (!submissions.find((s: any) => s.candidateInfo.email === state.candidateInfo.email && Object.keys(s.answers).length === Object.keys(state.answers).length)) {
-        submissions.push({
-          id: Date.now(),
-          date: new Date().toISOString(),
-          candidateInfo: state.candidateInfo,
-          answers: state.answers,
-          score: Math.floor(Math.random() * 30) + 60, 
-        });
-        localStorage.setItem('bb_submissions', JSON.stringify(submissions));
-      }
-    }
     return (
       <div className="text-center py-20 border-2 border-black p-12 rounded-xl bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
         <h1 className="text-4xl font-black uppercase tracking-tight mb-4">Assessment Complete</h1>
@@ -233,24 +248,26 @@ export default function AssessmentPage() {
           </div>
 
           {/* Bottom Pagination */}
-          <div className="border-t-2 border-black bg-white p-4 flex items-center justify-between shrink-0">
-            <button 
-              onClick={prevStep} 
-              disabled={currentStep === 0}
-              className="group flex items-center gap-2 px-6 py-3 border-2 border-black font-bold uppercase disabled:opacity-30 hover:bg-black hover:text-white transition-colors rounded-lg"
-            >
-              <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-              <span className="hidden sm:inline">Previous</span>
-            </button>
+          {currentStep < sections.length - 1 && (
+            <div className="border-t-2 border-black bg-white p-4 flex items-center justify-between shrink-0">
+              <button 
+                onClick={prevStep} 
+                disabled={currentStep === 0}
+                className="group flex items-center gap-2 px-6 py-3 border-2 border-black font-bold uppercase disabled:opacity-30 hover:bg-black hover:text-white transition-colors rounded-lg"
+              >
+                <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+                <span className="hidden sm:inline">Previous</span>
+              </button>
 
-            <button 
-              onClick={nextStep}
-              className="group flex items-center gap-2 px-8 py-3 bg-brand-orange text-white border-2 border-black font-bold uppercase shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all rounded-lg"
-            >
-              <span>{currentStep === sections.length - 1 ? "Submit" : "Next Module"}</span>
-              <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
-          </div>
+              <button 
+                onClick={nextStep}
+                className="group flex items-center gap-2 px-8 py-3 bg-brand-orange text-white border-2 border-black font-bold uppercase shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[2px] hover:translate-x-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all rounded-lg"
+              >
+                <span>{currentStep === sections.length - 2 ? "Finish & Submit" : "Next Module"}</span>
+                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </button>
+            </div>
+          )}
         </main>
       </div>
     </div>

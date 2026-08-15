@@ -24,22 +24,22 @@ export default function Section7() {
 
   return (
     <div className="space-y-10">
-      <div className="bg-brand-blue/5 p-6 rounded-xl border border-brand-blue/10">
-        <h3 className="font-bold text-sm text-brand-orange mb-2">YOUR TASK</h3>
-        <p className="text-gray-800 dark:text-gray-200">
+      <div className="bg-white p-6 rounded-xl border-2 border-brand-orange shadow-[4px_4px_0px_0px_#FF6B00]">
+        <h3 className="font-black text-sm uppercase tracking-widest text-brand-orange mb-2">YOUR TASK</h3>
+        <p className="font-medium text-lg text-black">
           Build an AI-powered lead management workflow for Brand Buzzer by connecting the modules below.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div>
-          <h3 className="font-bold mb-4">Available Modules</h3>
-          <div className="flex flex-wrap gap-2">
+          <h3 className="font-black text-lg uppercase tracking-tight text-black mb-4">Available Modules</h3>
+          <div className="flex flex-wrap gap-3">
             {modules.map(mod => (
               <button
                 key={mod}
                 onClick={() => addModule(mod)}
-                className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-brand-blue-800 border border-gray-200 dark:border-brand-blue-700 rounded-lg hover:border-brand-orange hover:text-brand-orange transition-colors shadow-sm"
+                className="flex items-center gap-2 px-4 py-2 bg-white border-2 border-black rounded-lg hover:border-brand-orange hover:text-brand-orange hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] text-black font-bold"
               >
                 <Plus className="w-4 h-4" />
                 {mod}
@@ -49,23 +49,23 @@ export default function Section7() {
         </div>
 
         <div>
-          <h3 className="font-bold mb-4">Your Workflow</h3>
-          <div className="bg-gray-50 dark:bg-brand-blue-900/40 p-6 rounded-xl border border-gray-200 dark:border-brand-blue-800 min-h-[300px] flex flex-col items-center">
+          <h3 className="font-black text-lg uppercase tracking-tight text-black mb-4">Your Workflow</h3>
+          <div className="bg-white p-6 rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] min-h-[300px] flex flex-col items-center">
             {workflow.length === 0 ? (
-              <p className="text-gray-400 my-auto text-center">Click modules to add them to your workflow.</p>
+              <p className="text-black/50 font-bold uppercase tracking-wider my-auto text-center">Click modules to add them to your workflow.</p>
             ) : (
               workflow.map((mod, index) => (
                 <div key={`${mod}-${index}`} className="flex flex-col items-center">
                   <div 
-                    className="px-6 py-3 bg-brand-blue text-white rounded-lg shadow-md flex items-center justify-between min-w-[200px]"
+                    className="px-6 py-3 bg-brand-orange border-2 border-black text-white rounded-lg shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex items-center justify-between min-w-[200px]"
                   >
-                    <span className="font-bold">{mod}</span>
-                    <button onClick={() => removeModule(index)} className="text-white/50 hover:text-white text-sm ml-4">
+                    <span className="font-black tracking-wide uppercase">{mod}</span>
+                    <button onClick={() => removeModule(index)} className="text-black hover:text-white bg-white hover:bg-black border-2 border-black rounded-full w-6 h-6 flex items-center justify-center font-bold text-sm ml-4 transition-colors">
                       ✕
                     </button>
                   </div>
                   {index < workflow.length - 1 && (
-                    <ArrowDown className="w-6 h-6 text-brand-orange my-2" />
+                    <ArrowDown className="w-8 h-8 text-black my-3" />
                   )}
                 </div>
               ))
@@ -75,10 +75,10 @@ export default function Section7() {
       </div>
 
       <div>
-        <h2 className="text-xl font-bold mb-4">Explain why you designed the workflow this way.</h2>
+        <h2 className="text-xl md:text-2xl font-black uppercase tracking-tight text-black mb-4">Explain why you designed the workflow this way.</h2>
         <textarea 
           rows={5}
-          className="w-full p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-brand-blue-900/40 focus:ring-2 focus:ring-brand-orange outline-none"
+          className="w-full p-4 rounded-xl border-2 border-black bg-white focus:ring-4 focus:ring-brand-orange outline-none transition-all text-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-lg font-medium resize-none"
           onChange={(e) => setAnswer("sec7_explanation", e.target.value)}
           defaultValue={state.answers["sec7_explanation"] || ""}
         ></textarea>
